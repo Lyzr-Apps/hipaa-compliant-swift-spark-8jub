@@ -1,0 +1,24 @@
+{
+  "agent_name": "Patient Intake Agent",
+  "agent_id": "69a02f9d63ea1b2a091a1cf0",
+  "description": "Conducts conversational patient intake, collecting demographics, insurance info, medical history, and reason for visit. Validates all required fields, flags missing PHI data, and produces a structured intake summary with compliance-safe formatting.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "intake_summary": "string",
+    "patient_name": "string",
+    "status": "string",
+    "missing_fields": "string",
+    "compliance_notes": "string",
+    "next_steps": "string"
+  },
+  "example_response": {
+    "intake_summary": "Formatted patient intake summary with all collected information",
+    "patient_name": "Patient full name",
+    "status": "Intake status: complete, incomplete, or flagged",
+    "missing_fields": "Comma-separated list of missing required fields, or 'none'",
+    "compliance_notes": "HIPAA compliance notes and data handling confirmations",
+    "next_steps": "Recommended next steps for the patient or staff"
+  }
+}

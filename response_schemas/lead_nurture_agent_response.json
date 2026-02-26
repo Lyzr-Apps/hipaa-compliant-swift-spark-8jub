@@ -1,0 +1,26 @@
+{
+  "agent_name": "Lead Nurture Agent",
+  "agent_id": "69a02f9e63ea1b2a091a1cf2",
+  "description": "Analyzes prospective patient profiles and inquiry context to generate personalized, HIPAA-compliant follow-up email drafts. Tailors messaging based on practice specialty (chiropractic, plastic surgery, general medicine) and lead source.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "lead_analysis": "string",
+    "email_subject": "string",
+    "email_body": "string",
+    "specialty_category": "string",
+    "engagement_score": "string",
+    "recommended_action": "string",
+    "email_sequence_position": "string"
+  },
+  "example_response": {
+    "lead_analysis": "Analysis of the lead profile and inquiry context",
+    "email_subject": "Subject line for the follow-up email",
+    "email_body": "Full email body content with personalization",
+    "specialty_category": "Detected specialty: chiropractic, plastic_surgery, general_medicine, or other",
+    "engagement_score": "Estimated lead engagement score: hot, warm, or cold",
+    "recommended_action": "Next recommended action for the lead",
+    "email_sequence_position": "Position in nurture sequence: email_1, email_2, or email_3"
+  }
+}

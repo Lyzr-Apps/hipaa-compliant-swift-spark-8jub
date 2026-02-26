@@ -1,0 +1,26 @@
+{
+  "agent_name": "Appointment Manager Agent",
+  "agent_id": "69a02f9ea9b1c4f41f5f8772",
+  "description": "Handles end-to-end appointment scheduling: checks Google Calendar availability, proposes time slots, confirms bookings, sends confirmation/reminder emails, and manages rescheduling or cancellation requests conversationally.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "action_taken": "string",
+    "appointment_details": "string",
+    "available_slots": "string",
+    "patient_name": "string",
+    "confirmation_message": "string",
+    "email_sent": "string",
+    "next_steps": "string"
+  },
+  "example_response": {
+    "action_taken": "What action was performed: scheduled, rescheduled, cancelled, slots_proposed, reminder_sent, or information_provided",
+    "appointment_details": "Full appointment details including date, time, provider, type, and location",
+    "available_slots": "List of available time slots if proposing options, or 'N/A'",
+    "patient_name": "Patient name associated with the appointment",
+    "confirmation_message": "Confirmation or status message to display to the user",
+    "email_sent": "Whether a confirmation/reminder email was sent: yes, no, or pending",
+    "next_steps": "Recommended next steps or follow-up actions"
+  }
+}

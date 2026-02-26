@@ -1,0 +1,65 @@
+{
+  "agents": [
+    {
+      "agent_id": "69a02f9d63ea1b2a091a1cf0",
+      "name": "Patient Intake Agent",
+      "node_id": "patient_intake_agent",
+      "description": "Conducts conversational patient intake, collecting demographics, insurance info, medical history, and reason for visit. Validates all required fields, flags missing PHI data, and produces a structured intake summary with compliance-safe formatting.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "agent_type": "json",
+      "tools": ["gmail", "googlecalendar"],
+      "tool_actions": {
+        "gmail": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS", "GMAIL_REPLY_TO_THREAD"],
+        "googlecalendar": ["GOOGLECALENDAR_FIND_FREE_SLOTS"]
+      },
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/patient_intake_agent_response.json"
+    },
+    {
+      "agent_id": "69a02f9e63ea1b2a091a1cf2",
+      "name": "Lead Nurture Agent",
+      "node_id": "lead_nurture_agent",
+      "description": "Analyzes prospective patient profiles and inquiry context to generate personalized, HIPAA-compliant follow-up email drafts. Tailors messaging based on practice specialty (chiropractic, plastic surgery, general medicine) and lead source.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "agent_type": "json",
+      "tools": ["gmail"],
+      "tool_actions": {
+        "gmail": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS", "GMAIL_REPLY_TO_THREAD"]
+      },
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/lead_nurture_agent_response.json"
+    },
+    {
+      "agent_id": "69a02f9ea9b1c4f41f5f8772",
+      "name": "Appointment Manager Agent",
+      "node_id": "appointment_manager_agent",
+      "description": "Handles end-to-end appointment scheduling: checks Google Calendar availability, proposes time slots, confirms bookings, sends confirmation/reminder emails, and manages rescheduling or cancellation requests conversationally.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "agent_type": "json",
+      "tools": ["googlecalendar", "gmail"],
+      "tool_actions": {
+        "googlecalendar": ["GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_FIND_EVENT", "GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_DELETE_EVENT", "GOOGLECALENDAR_LIST_CALENDARS"],
+        "gmail": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS", "GMAIL_REPLY_TO_THREAD"]
+      },
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/appointment_manager_agent_response.json"
+    }
+  ],
+  "rag_ids": [],
+  "schedules": []
+}
